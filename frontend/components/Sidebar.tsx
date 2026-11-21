@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '../context/AuthContext'
+import { useEffect,useState } from 'react'
 
 function Sidebar() {
 
@@ -13,6 +14,29 @@ function Sidebar() {
       router.push("/")
     }
   }
+
+  type UserInfo = {
+    userId: string;
+    role: string;
+  }
+
+  const [user, setUser] = useState<UserInfo | null>(null);
+
+  useEffect(() => {
+    const getUserInfo = async () => {
+      const response = await fetch("/api/auth/user");
+
+      if (!response.ok) {
+        setUser(null);
+        return;
+      }
+
+      const data: UserInfo = await response.json();
+      setUser(data);
+    };
+
+    getUserInfo();
+  },[]);
 
   return (
     <nav className="sidebar-modern">
@@ -31,20 +55,32 @@ function Sidebar() {
         </li>
 
         <li>
-          <Link href="/search" className="sidebar-link">
-            ニュース検索
+          <Link href="/coding" className="sidebar-link">
+            言語ニュース検索
           </Link>
         </li>
 
         <li>
-          <Link href="/fake_create" className="sidebar-link">
-            架空ニュース生成
+          <Link href="/cloud" className="sidebar-link">
+            クラウドニュース検索
           </Link>
         </li>
 
         <li>
-          <Link href="/fake_view" className="sidebar-link">
-            架空ニュース表示
+          <Link href="/ai" className="sidebar-link">
+            AIニュース検索
+          </Link>
+        </li>
+
+        <li>
+          <Link href="/failure" className="sidebar-link">
+            障害ニュース検索
+          </Link>
+        </li>
+
+        <li>
+          <Link href="/bookmarks" className="sidebar-link">
+            保存済ニュース検索
           </Link>
         </li>
 
@@ -53,6 +89,14 @@ function Sidebar() {
             アンケート
           </Link>
         </li>
+
+        {user?.role === 'ADMIN' &&
+        <li>
+          <Link href="/forAdmin" className="sidebar-link">
+            管理者用ページ
+          </Link>
+        </li>
+        }
 
       </ul>
 

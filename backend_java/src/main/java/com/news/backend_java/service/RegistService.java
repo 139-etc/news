@@ -30,7 +30,7 @@ public class RegistService {
             userAccountRepository.insertUser(
                 request.registUserId(),
                 passwordEncoder.encode(request.registPassword()),
-                "ROLE_USER"
+                "USER"
             );
 
             return new RegistResponse(true, null);

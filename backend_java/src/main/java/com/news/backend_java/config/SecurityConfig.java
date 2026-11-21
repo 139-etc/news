@@ -48,6 +48,8 @@ public class SecurityConfig {
         .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
         // 誰がアクセスできるかを決定
         .authorizeHttpRequests(auth -> auth
+            // 管理者専用API：admin権限が必要
+            .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
             // /api/request(設定したAPIのリンク)からを全許可
             .requestMatchers(HttpMethod.POST, "/api/request/*").permitAll()
             // /api/response(設定したAPIのリンク)からを全許可
@@ -104,7 +106,7 @@ public class SecurityConfig {
             repository.insertUser(
                 "system@co.jp",
                 encoder.encode("P@ssw0rd"),
-                "ROLE_ADMIN"
+                "ADMIN"
             );
         }
     };
