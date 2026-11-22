@@ -5,4 +5,14 @@
 
 <mapper namespace="com.news.backend_java.repository.NewsRepository">
 
+    <insert id="insertServey" parameterType="string">
+    INSERT INTO survey (
+         survey_id, user_id, comment
+     ) VALUES
+     (#{userId}, #{password}, #{role})
+     ;
+    </insert>
+
+
+
 </mapper>

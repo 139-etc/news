@@ -1,22 +1,45 @@
 "use client"
 
-import { useState } from "react"
+import { useState,FormEvent } from 'react'
+import { useAuth } from '../../../context/AuthContext'
 
 function Survey() {
 
+  const { userInfo } = useAuth()
+
   const [comment, setComment] = useState("")
 
-  const handleSubmit = (
-    e: React.FormEvent<HTMLFormElement>
-  ) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
 
-    e.preventDefault()
+    if(comment.trim() === ""){
+      alert("コメントを入力してください。");
+      return;
+    } else if (comment.length() > 500){
+      alert("500文字以内でお願いします。現在、" + comment.length + "文字です。");
+      return;
+    } else if (!confirm("アンケートを送信しますか？")) {
+      return;
+    }
 
-    console.log(comment)
+  const response = await fetch("/api/request/survey", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      userId: userInfo?.userId,
+      comment
+    }),
+  });
 
-    // 後でSpring Bootへ送信
-    setComment("")
+  if (!response.ok) {
+    alert("アンケートの送信に失敗しました。");
+  } else {
+    setComment("");
   }
+
+  }
+
 
   return (
 
@@ -53,6 +76,7 @@ function Survey() {
         <button
           type="submit"
           className="primary-button"
+          disabled={isLoading}
         >
           送信
         </button>

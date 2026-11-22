@@ -448,7 +448,7 @@
 }
 
 /* ======================================
-   ニュース検索画面
+   検索画面系共通部品
 ====================================== */
 
 .search-page{
@@ -680,146 +680,6 @@
 
 }
 
-/* ======================================
-   架空ニュース生成画面
-====================================== */
-
-.fake-create-page{
-  display:flex;
-  flex-direction:column;
-  gap:20px;
-}
-
-.fake-create-header h1{
-  margin:0;
-  font-size:30px;
-  color:#1e293b;
-}
-
-.fake-create-header p{
-  margin:6px 0 0;
-  color:#64748b;
-  font-size:14px;
-}
-
-/* 左右レイアウト */
-
-.fake-create-layout{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:20px;
-  align-items:start;
-}
-
-/* 元ニュースカード */
-
-.fake-create-layout .result-list{
-  margin:18px 0;
-}
-
-/* スマホ */
-
-@media (max-width:768px){
-
-  .fake-create-layout{
-    grid-template-columns:1fr;
-  }
-
-}
-
-/* ======================================
-   架空ニュース表示画面
-====================================== */
-
-.fake-page{
-  display:flex;
-  flex-direction:column;
-  gap:20px;
-}
-
-.fake-header h1{
-  margin:0;
-  font-size:30px;
-  color:#1e293b;
-}
-
-.fake-header p{
-  margin:6px 0 0;
-  color:#64748b;
-  font-size:14px;
-}
-
-/* 一覧 */
-
-.fake-list{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-
-/* カード */
-
-.fake-card{
-  background:#ffffff;
-  border:1px solid #e2e8f0;
-  border-radius:16px;
-  padding:20px;
-  box-shadow:0 4px 12px rgba(15,23,42,.05);
-  transition:.2s;
-}
-
-.fake-card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 8px 20px rgba(37,99,235,.08);
-}
-
-/* 上部 */
-
-.fake-card-header{
-  display:flex;
-  justify-content:flex-end;
-  margin-bottom:12px;
-}
-
-.fake-badge{
-  background:#dbeafe;
-  color:#2563eb;
-  padding:4px 10px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:600;
-}
-
-/* タイトル */
-
-.fake-card h2{
-  margin:0 0 12px;
-  color:#2563eb;
-  font-size:22px;
-}
-
-/* 本文 */
-
-.fake-card p{
-  margin:0;
-  color:#475569;
-  line-height:1.7;
-  white-space:pre-wrap;
-}
-
-/* スマホ */
-
-@media (max-width:768px){
-
-  .fake-card{
-    padding:16px;
-  }
-
-  .fake-card h2{
-    font-size:18px;
-  }
-
-}
 
 /* ======================================
    アンケート画面
@@ -909,5 +769,184 @@
   .survey-textarea{
     min-height:240px;
   }
+}
 
+/* ======================================
+   マイページ画面
+====================================== */
+
+.mypage-page{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  align-items:center;
+}
+
+.mypage-header{
+  width:100%;
+  max-width:1000px;
+}
+
+.mypage-header h1{
+  margin:0;
+  font-size:30px;
+  color:#1e293b;
+}
+
+.mypage-header p{
+  margin:6px 0 0;
+  color:#64748b;
+  font-size:14px;
+}
+
+/* カード */
+
+.mypage-card{
+  width:100%;
+  max-width:1000px;
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 4px 12px rgba(15,23,42,.05);
+
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* タイトル */
+
+.mypage-title h2{
+  margin:0;
+  color:#2563eb;
+}
+
+.mypage-title span{
+  color:#64748b;
+  font-size:13px;
+}
+
+/* 入力欄 */
+
+.mypage-textarea{
+  width:100%;
+  min-height:300px;
+  padding:16px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  box-sizing:border-box;
+  resize:vertical;
+  font-size:15px;
+  line-height:1.7;
+}
+
+.mypage-textarea:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,.12);
+}
+
+/* スマホ */
+
+@media (max-width:768px){
+
+  .mypage-card{
+    max-width:100%;
+    padding:18px;
+  }
+
+  .mypage-textarea{
+    min-height:240px;
+  }
+}
+
+/* ======================================
+   管理者用画面
+====================================== */
+
+.forAdmin-page{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  align-items:center;
+}
+
+.forAdmin-header{
+  width:100%;
+  max-width:1000px;
+}
+
+.forAdmin-header h1{
+  margin:0;
+  font-size:30px;
+  color:#1e293b;
+}
+
+.forAdmin-header p{
+  margin:6px 0 0;
+  color:#64748b;
+  font-size:14px;
+}
+
+/* カード */
+
+.forAdmin-card{
+  width:100%;
+  max-width:1000px;
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 4px 12px rgba(15,23,42,.05);
+
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* タイトル */
+
+.forAdmin-title h2{
+  margin:0;
+  color:#2563eb;
+}
+
+.forAdmin-title span{
+  color:#64748b;
+  font-size:13px;
+}
+
+/* 入力欄 */
+
+.forAdmin-textarea{
+  width:100%;
+  min-height:300px;
+  padding:16px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  box-sizing:border-box;
+  resize:vertical;
+  font-size:15px;
+  line-height:1.7;
+}
+
+.forAdmin-textarea:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,.12);
+}
+
+/* スマホ */
+
+@media (max-width:768px){
+
+  .forAdmin-card{
+    max-width:100%;
+    padding:18px;
+  }
+
+  .forAdmin-textarea{
+    min-height:240px;
+  }
 }
