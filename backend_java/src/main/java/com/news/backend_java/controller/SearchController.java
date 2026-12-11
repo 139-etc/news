@@ -5,9 +5,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.news.backend_java.dto.response.SearchResponse;
-import com.news.backend_java.model.code.Category;
-import com.news.backend_java.model.code.Period;
-import com.news.backend_java.repository.CodeRepository;
+import com.news.backend_java.model.code.SearchParameter;
+import com.news.backend_java.repository.NewsRepository;
 
 import java.util.List;
 
@@ -15,20 +14,19 @@ import java.util.List;
 @RequestMapping("/api/response")
 public class SearchController {
 
-    private final CodeRepository codeRepository;
+    private final NewsRepository newsRepository;
 
-    public SearchController(CodeRepository codeRepository){
-        this.codeRepository = codeRepository;
+    public SearchController(NewsRepository newsRepository){
+        this.newsRepository = newsRepository;
     }
 
     @GetMapping("/search")
     public SearchResponse getSearchResponses() {
 
         // カテゴリと期間のコードを入手
-        List<Category> categoryList = codeRepository.getCategories();
-        List<Period> periodList = codeRepository.getPeriods();
+        List<SearchParameter> searchParameter = newsRepository.getSearchParameters();
 
         // レスポンスに登録
-        return new SearchResponse(categoryList,periodList);
+        return new SearchResponse(searchParameter);
     }    
 }

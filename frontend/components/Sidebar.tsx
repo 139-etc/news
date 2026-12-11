@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext'
 function Sidebar() {
 
   const router = useRouter()
-  const { logout } = useAuth()
+  const { user,logout } = useAuth()
 
   const handleLogout = async () => {
     if (confirm("ログアウトしますか？")) {
@@ -27,6 +27,12 @@ function Sidebar() {
         <li>
           <Link href="/home" className="sidebar-link">
             ホーム
+          </Link>
+        </li>
+
+        <li>
+          <Link href="/search" className="sidebar-link">
+            ニュース検索
           </Link>
         </li>
 

@@ -1,11 +1,9 @@
 package com.news.backend_java.dto.response;
 
 import java.util.List;
-import com.news.backend_java.model.code.Category;
-import com.news.backend_java.model.code.Period;
+import com.news.backend_java.model.code.SearchParameter;
 
 public record SearchResponse(
-    List<Category> categoryList,
-    List<Period> periodList
+    List<SearchParameter> searchParameters
 ) {
 }

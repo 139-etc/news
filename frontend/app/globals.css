@@ -470,7 +470,6 @@
 }
 
 /* レイアウト */
-
 .search-layout{
   display:grid;
   grid-template-columns:1fr;
@@ -478,23 +477,7 @@
   align-items:start;
 }
 
-/* 左側 */
-
-.search-filter-card{
-  position:sticky;
-  top:20px;
-}
-
-/* 右側 */
-
-.search-right{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-}
-
 /* 共通カード */
-
 .search-card{
   background:#ffffff;
   border:1px solid #e2e8f0;
@@ -518,7 +501,6 @@
 }
 
 /* フォーム */
-
 .search-form{
   display:flex;
   flex-direction:column;
@@ -528,7 +510,7 @@
 
 .form-group{
   display:flex;
-  flex-direction:column;
+  flex-direction:row;
   gap:6px;
 }
 

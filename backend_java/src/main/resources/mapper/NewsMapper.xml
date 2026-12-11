@@ -7,12 +7,21 @@
 
     <insert id="insertServey" parameterType="string">
     INSERT INTO survey (
-         survey_id, user_id, comment
+         survey_id, user_id, comment,inserted_at
      ) VALUES
-     (#{userId}, #{password}, #{role})
+     ((SELECT MAX(survey_id)+1 FROM survey), #{userId}, #{comment}, NOW())
      ;
     </insert>
 
+    <select id="getSearchParameters"
+            resultType="com.news.backend_java.model.code.SearchParameter">
+        SELECT
+            big_cat,
+            mid_cat,
+            sub_cat
+        FROM search_parameter
+    </select>
 
 
+    
 </mapper>

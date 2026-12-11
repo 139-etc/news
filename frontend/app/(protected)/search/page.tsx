@@ -4,41 +4,52 @@ import { useState, useEffect } from "react"
 
 function NewsSearch() {
 
-  type Category = {
-    id: string;
-    content: string;
-  }
-
-  type Period = {
-    id: string;
-    content: string;
+  type SearchParameter = {
+    bigCat: string;
+    midCat: string;
+    subCat: string;
   }
 
   type SearchResponse = {
-    categoryList: Category[];
-    periodList: Period[];
+    searchParameters: SearchParameter[];
   }
 
+  const [searchParameters, setSearchParameters] = useState<SearchParameter[]>([])
+  const [bigCat, setBigCat] = useState('すべて');
+  const [midCat, setMidCat] = useState('すべて');
+  const [subCat, setSubCat] = useState('すべて');
+
+  const [visible, setVisible] = useState(false);
+
   useEffect(() => {
-    const fetchCodes = async () => {
+    const fetchSearchParameters = async () => {
       const response = await fetch("/api/response/search");
       const data: SearchResponse = await response.json();
 
-      setCategoryList(data.categoryList);
-      setPeriodList(data.periodList);
+      setSearchParameters(data.searchParameters);
     };
 
-    fetchCodes();
+    fetchSearchParameters();
   },[]);
 
-  const [selectedIndex, setSelectedIndex] =
-    useState<number | null>(null);
+  const bigCatList = [
+    ...new Set(searchParameters.map(item => item.bigCat))
+  ]
+  
+  const midCatList = [
+    ...new Set(
+    searchParameters.filter(item => bigCat === "すべて" || item.bigCat === bigCat )
+    .map(item => item.midCat))
+  ]
 
-  const [categoryList, setCategoryList] = useState<Category[]>([])
-  const [periodList, setPeriodList] = useState<Period[]>([])
+  const subCatList = [
+    ...new Set(
+    searchParameters.filter(item =>
+      ( bigCat === "すべて" || item.bigCat === bigCat ) &&
+      ( midCat === "すべて" || item.midCat === midCat) )
+    .map(item => item.subCat))
+  ]
 
-  const [category, setCategory] = useState('');
-  const [period, setPeriod] = useState('');
 
   const submitNewsSearch = (
     e: React.FormEvent<HTMLFormElement>
@@ -48,23 +59,10 @@ function NewsSearch() {
 
     const formData = new FormData(e.currentTarget)
 
-    const data = {
-      category: formData.get("category"),
-      period: formData.get("period"),
-      startDate: formData.get("startDate"),
-      endDate: formData.get("endDate"),
-    }
+    console.log(formData)
 
-    console.log(data)
+    setVisible(true);
   }
-
-  const items = [
-    {
-      id: 1,
-      title: "サンプルニュースタイトル",
-      text: "ニュース本文のサンプルです。"
-    }
-  ]
 
   return (
 
@@ -72,7 +70,7 @@ function NewsSearch() {
 
       <div className="search-header">
         <h1>ニュース検索</h1>
-        <p>カテゴリと期間を指定してニュースを検索します。</p>
+        <p>分類を指定してニュースを検索します。</p>
       </div>
 
       <form
@@ -80,55 +78,61 @@ function NewsSearch() {
         className="search-layout"
       >
 
-        <div className="search-card search-filter-card">
+        <div className="search-card">
 
           <h2>検索条件</h2>
 
           <div className="search-form">
 
             <div className="form-group">
-              <label>カテゴリ</label>
-              <select name="category" value={category} onChange={(e) => setCategory(e.target.value)}>
-                <option value="">選択してください</option>
-                {categoryList.map((list) => (
-                  <option key={list.id} value={list.id}>
-                    {list.content}
-                  </option>
-                  ))}
+              {/* 大分類 */}
+              <h3>大分類</h3>
+              <select value={bigCat}
+                onChange={(e) => {
+                setBigCat(e.target.value);
+                setMidCat("すべて");
+                setSubCat("すべて");
+                }}
+              >
+
+              <option value="すべて">すべて</option>
+              {bigCatList.map(item => (
+                <option key={item} value={item}>{item}</option>
+                ))}
+
               </select>
-            </div>
 
-            <div className="form-group">
-              <label>期間</label>
-              <select name="period" value={period} onChange={(e) => setPeriod(e.target.value)}>
-                <option value="">選択してください</option>
-                {periodList.map((list) => (
-                  <option key={list.id} value={list.id}>
-                    {list.content}
-                  </option>
-                  ))}
+              {/* 中分類 */}
+              <h3>中分類</h3>
+              <select
+              value={midCat}
+              onChange={(e) => {
+              setMidCat(e.target.value);
+              setSubCat("すべて");
+              }}
+              >
+
+              <option value="すべて">すべて</option>
+              {midCatList.map(item => (
+              <option key={item} value={item}>{item}</option>
+              ))}
+
               </select>
-            </div>
 
-            {period == "99" && (
-            <>
-            <div className="form-group" >
-              <label>開始日</label>
-              <input
-                type="date"
-                name="startDate"
-              />
-            </div>
+              {/* 小分類 */}
+              <h3>小分類</h3>
+              <select
+              value={subCat}
+              onChange={(e) => setSubCat(e.target.value)}
+              >
 
-            <div className="form-group">
-              <label>終了日</label>
-              <input
-                type="date"
-                name="endDate"
-              />
+              <option value="すべて">すべて</option>
+              {subCatList.map(item => (
+              <option key={item} value={item}>{item}</option>
+              ))}
+
+            </select>
             </div>
-            </>
-            )}
 
           </div>
 
@@ -142,7 +146,8 @@ function NewsSearch() {
 
         </div>
 
-        <div className="search-right">
+        <div className="search-form" 
+          style={{ visibility: visible ? "visible" : "hidden" }}>
 
           {/* 検索結果 */}
 
@@ -152,75 +157,8 @@ function NewsSearch() {
 
               <h2>検索結果</h2>
 
-              <button
-                type="submit"
-                name="summary"
-                className="secondary-button"
-              >
-                要約開始
-              </button>
-
             </div>
 
-            <div className="result-list">
-
-              {items.map((item) => (
-
-                <div
-                  key={item.id}
-                  className={`result-card ${
-                    selectedIndex === item.id
-                      ? "active"
-                      : ""
-                  }`}
-                  onClick={() =>
-                    setSelectedIndex(
-                      selectedIndex === item.id
-                        ? null
-                        : item.id
-                    )
-                  }
-                >
-
-                  <div className="result-header">
-
-                    <input
-                      type="radio"
-                      checked={selectedIndex === item.id}
-                      readOnly
-                    />
-
-                    <span>{item.title}</span>
-
-                  </div>
-
-                  {selectedIndex === item.id && (
-                    <p>{item.text}</p>
-                  )}
-
-                </div>
-
-              ))}
-
-            </div>
-
-          </div>
-
-          <div className="search-card">
-
-            <div className="card-header">
-
-              <h2>ニュース要約</h2>
-
-              <button
-                type="submit"
-                name="keep"
-                className="secondary-button"
-              >
-                上記保存
-              </button>
-
-            </div>
 
             <h3>タイトル</h3>
             <textarea
